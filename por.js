@@ -50,6 +50,18 @@
     navLinks.classList.toggle('open');
   });
 
+  // Toggle the visual state of the hamburger icon lines
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+});
+
+// Remove the state when links are clicked
+const originalCloseMenu = closeMenu;
+closeMenu = function() {
+  hamburger.classList.remove('open');
+  originalCloseMenu();
+}
+
   function closeMenu() {
     navLinks.classList.remove('open');
   }

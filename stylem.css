@@ -77,6 +77,20 @@
   }
   .nav-links a:hover { color: var(--accent); }
 
+.hamburger span {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
   /* Hamburger for mobile */
   .hamburger {
     display: none;
@@ -576,6 +590,34 @@
     .hero-name { font-size: 3rem; }
     .contact-big { font-size: 2.5rem; }
   }
+
+  /* --- Only Mobile Menu Adaptations --- */
+
+/* 1. Make the hamburger visible on mobile and color the lines white */
+@media (max-width: 900px) {
+  .hamburger {
+    display: flex;
+    z-index: 101; /* Keeps it above the dropdown drawer */
+  }
+  
+  .hamburger span {
+    background: #fff; /* Ensures the lines are visible on your dark header */
+  }
+
+  /* 2. Position your existing .open class over the layout safely */
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 70px; /* Aligns right beneath your header */
+    left: 0; 
+    right: 0;
+    background: rgba(10, 10, 10, 0.98);
+    padding: 2.5rem 2rem;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+}
 .btn-download {
   display: inline-flex;
   align-items: center;
